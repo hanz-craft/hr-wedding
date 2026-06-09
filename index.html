@@ -3,75 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Res &amp; Hanz - Our Wedding Invitation</title>
-    <!-- Tailwind CSS -->
+    <title>Recie &amp; Haniefel - Our Wedding Celebration</title>
+    <!-- Tailwind CSS Engine -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <!-- Alpine.js Core and Plugins -->
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/focus@3.x.x/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <!-- Google Fonts: Inter, Playfair Display, and Alex Brush for Elegant Script Typography -->
+    <!-- Google Fonts Integration -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #FDFBF7; }
-        .font-serif { font-family: 'Playfair Display', serif; }
-        .font-script { font-family: 'Alex Brush', cursive; font-weight: 400; }
+        body { font-family: 'Poppins', sans-serif; background-color: #FCFAF7; font-size: 18px; line-height: 1.8; }
+        .font-serif { font-family: 'Cormorant Garamond', serif; }
+        .font-script { font-family: 'Great Vibes', cursive; }
         
-        /* Custom Variables Mapped for Tailwind Context */
+        /* Premium Global Color Palettes */
         :root {
             --color-navy-dark: #0A192F;
             --color-navy-royal: #1E40AF;
             --color-navy-dusty: #8CA1C4;
-            --color-cream-soft: #FDFBF7;
-            --color-silver: #E2E8F0;
+            --color-cream-soft: #F8F4EE;
+            --color-ivory: #FAF8F5;
+            --color-offwhite: #FCFAF7;
+        }
+
+        /* Subtle Elegant Floral Background Vectors */
+        .floral-bg-corner {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 100 100'%3E%3Cpath d='M0,0 C30,10 60,0 80,20 C60,30 40,20 20,40 C10,30 0,20 0,0 Z' fill='%238CA1C4' fill-opacity='0.12'/%3E%3Cpath d='M10,0 C40,20 50,40 70,50 C50,60 30,50 10,60 C0,40 0,20 10,0 Z' fill='%230A192F' fill-opacity='0.06'/%3E%3Ccircle cx='30' cy='30' r='3' fill='%23E2E8F0' fill-opacity='0.5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
         }
     </style>
 </head>
-<body x-data="weddingApp()" class="text-slate-800 antialiased overflow-x-hidden text-[18px]">
+<body x-data="weddingApp()" class="text-slate-800 antialiased overflow-x-hidden">
 
     <!-- NAVIGATION BAR -->
     <nav class="fixed top-0 left-0 w-full bg-[#0A192F]/95 backdrop-blur-md text-white z-40 border-b border-[#8CA1C4]/20 shadow-lg transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <span class="font-script text-3xl tracking-wide text-[#FDFBF7]">Res &amp; Hanz</span>
+            <span class="font-script text-[36px] tracking-wide text-[#FDFBF7]">Recie &amp; Haniefel</span>
             
-            <!-- Desktop Links (Increased font size for readability) -->
-            <div class="hidden lg:flex space-x-6 text-sm uppercase tracking-widest font-semibold text-[#8CA1C4]">
+            <!-- Desktop Links -->
+            <div class="hidden lg:flex space-x-6 text-[18px] uppercase tracking-widest font-medium text-[#8CA1C4]">
                 <a href="#hero" class="hover:text-white transition">Home</a>
                 <a href="#announcement" class="hover:text-white transition">Announcement</a>
+                <a href="#attire" class="hover:text-white transition">Attire</a>
                 <a href="#story" class="hover:text-white transition">Our Story</a>
                 <a href="#albums" class="hover:text-white transition">Gallery</a>
                 <a href="#info" class="hover:text-white transition">Details</a>
-                <a href="#rsvp" class="hover:text-white transition">RSVP</a>
-                <button @click="openAdmin()" class="bg-[#8CA1C4]/20 text-[#FDFBF7] px-4 py-1.5 rounded border border-[#8CA1C4]/40 hover:bg-[#8CA1C4]/40 transition text-xs">Dashboard</button>
+                <a href="#rsvp" class="hover:text-white transition font-bold text-white border-b-2 border-[#8CA1C4]">RSVP</a>
+                <button @click="openAdmin()" class="bg-[#8CA1C4]/20 text-[#FDFBF7] px-4 py-1.5 rounded-md border border-[#8CA1C4]/40 hover:bg-[#8CA1C4]/40 text-[16px] tracking-normal">Dashboard</button>
             </div>
 
             <!-- Mobile Menu Toggle -->
             <div class="lg:hidden flex items-center">
-                <button @click="mobileMenu = !mobileMenu" class="text-[#FDFBF7] focus:outline-none p-2">
+                <button @click="mobileMenu = !mobileMenu" class="text-[#FDFBF7] p-2 focus:outline-none">
                     <i class="fa-solid fa-bars text-2xl"></i>
                 </button>
             </div>
         </div>
         
         <!-- Mobile Dropdown Links -->
-        <div x-show="mobileMenu" x-collapse x-transition class="lg:hidden bg-[#0A192F] border-t border-[#8CA1C4]/20 text-center text-base uppercase tracking-widest py-6 space-y-4">
+        <div x-show="mobileMenu" x-collapse x-transition class="lg:hidden bg-[#0A192F] border-t border-[#8CA1C4]/20 text-center text-[18px] uppercase tracking-widest py-6 space-y-4">
             <a href="#hero" @click="mobileMenu = false" class="block py-2 text-white">Home</a>
             <a href="#announcement" @click="mobileMenu = false" class="block py-2 text-white">Announcement</a>
+            <a href="#attire" @click="mobileMenu = false" class="block py-2 text-white">Attire</a>
             <a href="#story" @click="mobileMenu = false" class="block py-2 text-white">Our Story</a>
             <a href="#albums" @click="mobileMenu = false" class="block py-2 text-white">Gallery</a>
             <a href="#info" @click="mobileMenu = false" class="block py-2 text-white">Details</a>
-            <a href="#rsvp" @click="mobileMenu = false" class="block py-2 text-white">RSVP</a>
-            <button @click="mobileMenu = false; openAdmin()" class="inline-block mt-2 bg-[#8CA1C4]/30 text-white px-6 py-2.5 rounded text-sm font-semibold">Admin Dashboard</button>
+            <a href="#rsvp" @click="mobileMenu = false" class="block py-2 text-white font-bold">RSVP</a>
+            <button @click="mobileMenu = false; openAdmin()" class="inline-block bg-[#8CA1C4]/30 text-white px-6 py-2 rounded shadow text-[16px]">Admin Dashboard</button>
         </div>
     </nav>
 
     <!-- SECTION 1: HERO VIEW & SLIDESHOW -->
     <section id="hero" class="relative h-screen flex items-center justify-center bg-[#0A192F] overflow-hidden text-center text-white">
-        <!-- Background Slideshow Loop -->
         <template x-for="(slide, index) in content.heroSlides" :key="index">
             <div x-show="currentSlide === index" 
                  x-transition:enter="transition ease-out duration-1000" 
@@ -81,65 +89,59 @@
                  x-transition:leave-start="opacity-100" 
                  x-transition:leave-end="opacity-0" 
                  class="absolute inset-0 z-0">
-                <div class="absolute inset-0 bg-gradient-to-b from-[#0A192F]/60 via-[#0A192F]/40 to-[#0A192F] z-10"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-[#0A192F]/70 via-[#0A192F]/40 to-[#0A192F] z-10"></div>
                 <img :src="slide" alt="Engagement Slide Photo" class="w-full h-full object-cover">
             </div>
         </template>
 
-        <div class="relative z-20 max-w-4xl px-4 mt-16 animate-fade-in">
-            <span class="text-sm md:text-base tracking-[0.3em] uppercase block mb-4 text-[#8CA1C4] font-medium">Are Proudly Inviting You To Their Wedding</span>
-            <h1 class="font-script text-7xl md:text-9xl mb-2 text-[#FDFBF7] tracking-wide" x-text="content.coupleNames">Res and Hanz</h1>
-            <p class="text-xl md:text-2xl font-serif italic tracking-widest text-[#8CA1C4] mb-10" x-text="content.formattedDate">October 24, 2026 • San Agustin Church, Manila</p>
+        <div class="relative z-20 max-w-5xl px-4 mt-16">
+            <span class="text-[18px] tracking-[0.3em] uppercase block mb-4 text-[#8CA1C4] font-medium">The Holy Matrimony Invitation</span>
+            <h1 class="font-script text-[64px] sm:text-[84px] md:text-[100px] leading-none mb-4 text-[#FDFBF7] tracking-wide filter drop-shadow-md" x-text="content.coupleNames">RECIE &amp; HANIEFEL</h1>
+            <p class="text-[22px] md:text-[26px] font-serif italic tracking-widest text-[#8CA1C4] mb-10" x-text="content.formattedDate">October 24, 2026 • San Agustin Church, Manila</p>
             
-            <!-- SECTION 13: HERO INTEGRATED COUNTDOWN -->
-            <div class="grid grid-cols-4 gap-3 md:gap-6 max-w-lg mx-auto mb-12 bg-white/5 backdrop-blur-md p-6 rounded-2xl border border-white/10 shadow-2xl">
+            <!-- SECTION 13: COUNTDOWN -->
+            <div class="grid grid-cols-4 gap-3 md:gap-6 max-w-xl mx-auto mb-12 bg-white/5 backdrop-blur-md p-6 rounded-2xl border border-white/10 shadow-2xl">
                 <div class="p-2">
-                    <span class="block text-3xl md:text-5xl font-serif text-[#FDFBF7] font-bold" x-text="countdown.days">00</span>
-                    <span class="text-xs md:text-sm uppercase tracking-widest text-[#8CA1C4] font-semibold">Days</span>
+                    <span class="block text-[32px] md:text-[44px] font-serif text-[#FDFBF7] font-bold" x-text="countdown.days">00</span>
+                    <span class="text-xs uppercase tracking-widest text-[#8CA1C4] font-semibold">Days</span>
                 </div>
                 <div class="p-2">
-                    <span class="block text-3xl md:text-5xl font-serif text-[#FDFBF7] font-bold" x-text="countdown.hours">00</span>
-                    <span class="text-xs md:text-sm uppercase tracking-widest text-[#8CA1C4] font-semibold">Hrs</span>
+                    <span class="block text-[32px] md:text-[44px] font-serif text-[#FDFBF7] font-bold" x-text="countdown.hours">00</span>
+                    <span class="text-xs uppercase tracking-widest text-[#8CA1C4] font-semibold">Hours</span>
                 </div>
                 <div class="p-2">
-                    <span class="block text-3xl md:text-5xl font-serif text-[#FDFBF7] font-bold" x-text="countdown.minutes">00</span>
-                    <span class="text-xs md:text-sm uppercase tracking-widest text-[#8CA1C4] font-semibold">Min</span>
+                    <span class="block text-[32px] md:text-[44px] font-serif text-[#FDFBF7] font-bold" x-text="countdown.minutes">00</span>
+                    <span class="text-xs uppercase tracking-widest text-[#8CA1C4] font-semibold">Minutes</span>
                 </div>
                 <div class="p-2">
-                    <span class="block text-3xl md:text-5xl font-serif text-[#FDFBF7] font-bold" x-text="countdown.seconds">00</span>
-                    <span class="text-xs md:text-sm uppercase tracking-widest text-[#8CA1C4] font-semibold">Sec</span>
+                    <span class="block text-[32px] md:text-[44px] font-serif text-[#FDFBF7] font-bold" x-text="countdown.seconds">00</span>
+                    <span class="text-xs uppercase tracking-widest text-[#8CA1C4] font-semibold">Seconds</span>
                 </div>
             </div>
 
-            <a href="#rsvp" class="inline-block bg-gradient-to-r from-[#8CA1C4] to-[#1E40AF] hover:from-[#1E40AF] hover:to-[#8CA1C4] text-white font-bold text-sm md:text-base tracking-widest uppercase py-4 px-10 rounded-lg shadow-xl transition duration-300 border border-[#E2E8F0]/20 transform hover:-translate-y-0.5">
+            <a href="#rsvp" class="inline-block bg-gradient-to-r from-[#8CA1C4] to-[#1E40AF] hover:from-[#1E40AF] hover:to-[#8CA1C4] text-white font-bold text-[18px] tracking-widest uppercase py-4.5 px-10 rounded-lg shadow-xl transition duration-300 border border-[#E2E8F0]/20 transform hover:-translate-y-0.5">
                 Kindly RSVP Here
             </a>
         </div>
-
-        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 animate-bounce">
-            <a href="#announcement" class="text-[#8CA1C4] hover:text-white text-2xl"><i class="fa-solid fa-chevron-down"></i></a>
-        </div>
     </section>
 
-    <!-- NEW SECTION: WEDDING ANNOUNCEMENT BOX -->
-    <section id="announcement" class="py-16 bg-[#FDFBF7] px-4">
-        <div class="max-w-3xl mx-auto">
-            <div class="bg-[#0A192F] text-white p-8 md:p-12 rounded-2xl shadow-2xl border-4 border-[#8CA1C4]/40 text-center relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#1E40AF] via-[#8CA1C4] to-[#1E40AF]"></div>
-                
+    <!-- SECTION 2: ANNOUNCEMENT SECTION ENHANCEMENT -->
+    <section id="announcement" class="py-20 bg-[#FAF8F5] relative overflow-hidden floral-bg-corner">
+        <div class="max-w-3xl mx-auto px-4 relative z-10">
+            <div class="bg-[#0A192F] text-white p-8 md:p-12 rounded-2xl shadow-2xl border-4 border-[#8CA1C4]/40 text-center">
                 <h3 class="font-serif text-[32px] font-light tracking-wide text-[#FDFBF7] mb-6">Important Announcement</h3>
                 
-                <p class="text-[18px] text-slate-200 leading-relaxed mb-6 font-light">
+                <p class="text-[18px] text-slate-200 leading-relaxed mb-8 font-light">
                     Dear Family and Friends,<br>
                     We are honored to celebrate this special day with you. To help create a beautiful and harmonious wedding atmosphere, we kindly request all guests to wear attire in shades of:
                 </p>
                 
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-xl mx-auto mb-6 text-left justify-center text-[18px] font-medium">
-                    <div class="flex items-center gap-2"><span class="text-xl">💙</span> Navy Blue</div>
-                    <div class="flex items-center gap-2"><span class="text-xl">💙</span> Royal Blue</div>
-                    <div class="flex items-center gap-2"><span class="text-xl">💙</span> Dusty Blue</div>
-                    <div class="flex items-center gap-2"><span class="text-xl">💙</span> Midnight Blue</div>
-                    <div class="flex items-center gap-2"><span class="text-xl">💙</span> Steel Blue</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto mb-8 text-left text-[18px] font-medium justify-center">
+                    <div class="flex items-center gap-3"><span class="text-xl" style="color: #0A192F;">♥</span> Navy Blue</div>
+                    <div class="flex items-center gap-3"><span class="text-xl" style="color: #1E40AF;">♥</span> Royal Blue</div>
+                    <div class="flex items-center gap-3"><span class="text-xl" style="color: #8CA1C4;">♥</span> Dusty Blue</div>
+                    <div class="flex items-center gap-3"><span class="text-xl" style="color: #020617;">♥</span> Midnight Blue</div>
+                    <div class="flex items-center gap-3"><span class="text-xl" style="color: #4682B4;">♥</span> Steel Blue</div>
                 </div>
                 
                 <p class="text-[18px] italic text-[#8CA1C4] border-t border-white/10 pt-4">
@@ -147,11 +149,70 @@
                 </p>
             </div>
         </div>
+
+        <!-- Section Divider Flourish -->
+        <div class="flex items-center justify-center mt-16 text-[#8CA1C4]/40 select-none">
+            <div class="h-[1px] w-32 bg-gradient-to-r from-transparent to-[#8CA1C4]"></div>
+            <span class="mx-4 text-xl">✦ ⚜ ✦</span>
+            <div class="h-[1px] w-32 bg-gradient-to-l from-transparent to-[#8CA1C4]"></div>
+        </div>
     </section>
 
-    <!-- SECTION 2: OUR LOVE STORY -->
-    <section id="story" class="py-24 bg-[#FDFBF7] px-4 overflow-hidden">
-        <div class="max-w-4xl mx-auto">
+    <!-- SECTION: WEDDING ATTIRE GUIDE -->
+    <section id="attire" class="py-20 bg-[#F8F4EE] relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-sm uppercase tracking-[0.2em] font-bold text-[#8CA1C4]">Visual Harmony</span>
+                <h2 class="font-serif text-[32px] text-[#0A192F] mt-1 font-light">Wedding Attire Guide</h2>
+                <div class="w-16 h-[2px] bg-[#8CA1C4] mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- General Guests -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-[#8CA1C4]/20 relative bg-cover bg-center">
+                    <h3 class="font-serif text-[24px] font-bold text-[#0A192F] mb-4 pb-2 border-b border-[#E2E8F0]">General Guests</h3>
+                    <p class="text-[18px] text-slate-700 font-semibold mb-3">Requested Colors:</p>
+                    <ul class="space-y-2 text-[18px] text-slate-600 mb-4">
+                        <li>Navy Blue, Royal Blue, Dusty Blue, Midnight Blue, and Steel Blue.</li>
+                    </ul>
+                    <p class="text-[16px] italic text-rose-700 font-medium">Kindly avoid bright colors that may clash with the wedding theme.</p>
+                </div>
+
+                <!-- Bridesmaids -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-[#8CA1C4]/20">
+                    <h3 class="font-serif text-[24px] font-bold text-[#0A192F] mb-4 pb-2 border-b border-[#E2E8F0]">Bridesmaids</h3>
+                    <p class="text-[18px] text-slate-700 font-semibold mb-2">Recommended:</p>
+                    <p class="text-[18px] font-medium text-slate-800 mb-3">Silk Navy Blue Gowns</p>
+                    <div class="space-y-2 text-[18px] text-slate-600">
+                        <p><strong>Fabric:</strong> Satin Silk, Matte Satin, Soft Silk</p>
+                        <p><strong>Style:</strong> Elegant, Floor Length, Timeless Design</p>
+                    </div>
+                </div>
+
+                <!-- Groomsmen -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-[#8CA1C4]/20">
+                    <h3 class="font-serif text-[24px] font-bold text-[#0A192F] mb-4 pb-2 border-b border-[#E2E8F0]">Groomsmen</h3>
+                    <p class="text-[18px] text-slate-700 font-semibold mb-3">Recommended:</p>
+                    <ul class="space-y-1.5 text-[18px] text-slate-600">
+                        <li><span class="text-emerald-600 font-bold">✔</span> Navy Blue Suit</li>
+                        <li><span class="text-emerald-600 font-bold">✔</span> White Dress Shirt</li>
+                        <li><span class="text-emerald-600 font-bold">✔</span> Champagne Tie</li>
+                        <li><span class="text-emerald-600 font-bold">✔</span> Brown Leather Shoes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-center mt-16 text-[#8CA1C4]/40 select-none">
+            <div class="h-[1px] w-32 bg-gradient-to-r from-transparent to-[#8CA1C4]"></div>
+            <span class="mx-4 text-xl">✦ ⚜ ✦</span>
+            <div class="h-[1px] w-32 bg-gradient-to-l from-transparent to-[#8CA1C4]"></div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: OUR LOVE STORY -->
+    <section id="story" class="py-24 bg-[#FCFAF7] px-4 relative overflow-hidden floral-bg-corner">
+        <div class="max-w-4xl mx-auto relative z-10">
             <div class="text-center mb-16">
                 <span class="text-sm uppercase tracking-[0.2em] font-bold text-[#8CA1C4]">The Journey</span>
                 <h2 class="font-serif text-[32px] text-[#0A192F] mt-1 font-light">Our Love Story Timeline</h2>
@@ -172,16 +233,22 @@
                         </div>
                         
                         <div class="md:w-1/2 md:px-6 mt-4 md:mt-0" :class="idx % 2 === 0 ? 'md:order-2' : ''">
-                            <img :src="item.image" alt="Timeline scene image" class="w-full max-w-sm rounded-lg shadow-md border border-[#E2E8F0] transform hover:scale-102 transition duration-300">
+                            <img :src="item.image" alt="Timeline step snapshot" class="w-full max-w-sm rounded-lg shadow-md border border-[#E2E8F0] transform hover:scale-102 transition duration-300">
                         </div>
                     </div>
                 </template>
             </div>
         </div>
+
+        <div class="flex items-center justify-center mt-16 text-[#8CA1C4]/40 select-none">
+            <div class="h-[1px] w-32 bg-gradient-to-r from-transparent to-[#8CA1C4]"></div>
+            <span class="mx-4 text-xl">✦ ⚜ ✦</span>
+            <div class="h-[1px] w-32 bg-gradient-to-l from-transparent to-[#8CA1C4]"></div>
+        </div>
     </section>
 
-    <!-- SECTION 3: PHOTO ALBUMS GALLERY -->
-    <section id="albums" class="py-24 bg-[#0A192F] text-white px-4">
+    <!-- SECTION 4: PHOTO ALBUMS GALLERY -->
+    <section id="albums" class="py-24 bg-[#0A192F] text-white px-4 relative">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-16">
                 <span class="text-sm uppercase tracking-[0.2em] text-[#8CA1C4]">Capturing Moments</span>
@@ -193,7 +260,7 @@
                 <template x-for="albumName in Object.keys(content.galleries)" :key="albumName">
                     <button @click="activeAlbum = albumName" 
                             :class="activeAlbum === albumName ? 'bg-[#8CA1C4] text-[#0A192F] font-bold shadow-md' : 'bg-white/5 border border-white/10 text-[#8CA1C4] hover:bg-white/10'"
-                            class="px-5 py-2.5 text-sm rounded-lg transition uppercase tracking-wider"
+                            class="px-5 py-2.5 text-sm rounded-lg transition uppercase tracking-wider cursor-pointer"
                             x-text="albumName"></button>
                 </template>
             </div>
@@ -201,7 +268,7 @@
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <template x-for="(imgSrc, imgIdx) in content.galleries[activeAlbum]" :key="imgIdx">
                     <div class="relative overflow-hidden rounded-lg aspect-square group cursor-pointer bg-slate-900 border border-white/5" @click="launchLightbox(content.galleries[activeAlbum], imgIdx)">
-                        <img :src="imgSrc" alt="Gallery Photo" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500 opacity-90 group-hover:opacity-100">
+                        <img :src="imgSrc" alt="Gallery Frame" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500 opacity-90 group-hover:opacity-100">
                         <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                             <i class="fa-solid fa-magnifying-glass-plus text-2xl text-[#FDFBF7]"></i>
                         </div>
@@ -216,14 +283,14 @@
         <button @click="lightbox.open = false" class="absolute top-6 right-6 text-white hover:text-[#8CA1C4] text-3xl focus:outline-none"><i class="fa-solid fa-xmark"></i></button>
         <button @click="prevLightbox()" class="absolute left-4 text-white hover:text-[#8CA1C4] text-4xl focus:outline-none"><i class="fa-solid fa-angle-left"></i></button>
         <div class="max-w-4xl max-h-[85vh] flex items-center justify-center">
-            <img :src="lightbox.images[lightbox.index]" alt="Full view screen" class="max-w-full max-h-[85vh] object-contain rounded border border-white/10">
+            <img :src="lightbox.images[lightbox.index]" alt="Full screen preview" class="max-w-full max-h-[85vh] object-contain rounded border border-white/10">
         </div>
         <button @click="nextLightbox()" class="absolute right-4 text-white hover:text-[#8CA1C4] text-4xl focus:outline-none"><i class="fa-solid fa-angle-right"></i></button>
     </div>
 
-    <!-- SECTION 4: WEDDING COMPREHENSIVE INFORMATION & NEW ATTIRE SECTIONS -->
-    <section id="info" class="py-24 bg-[#FDFBF7] px-4">
-        <div class="max-w-6xl mx-auto">
+    <!-- SECTION 5: WEDDING INFORMATION -->
+    <section id="info" class="py-24 bg-[#FAF8F5] px-4 relative overflow-hidden floral-bg-corner">
+        <div class="max-w-6xl mx-auto relative z-10">
             <div class="text-center mb-16">
                 <span class="text-sm uppercase tracking-[0.2em] font-bold text-[#8CA1C4]">Event Specifics</span>
                 <h2 class="font-serif text-[32px] text-[#0A192F] mt-1 font-light">Wedding Details &amp; Guide</h2>
@@ -264,36 +331,6 @@
                 </div>
             </div>
 
-            <!-- DEDICATED ATTIRE DETAIL SECTIONS -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-                <!-- Bridesmaid Attire Section -->
-                <div class="bg-white p-8 rounded-2xl shadow-md border border-[#8CA1C4]/20">
-                    <h3 class="font-serif text-[22px] font-bold text-[#0A192F] mb-4 pb-2 border-b border-[#E2E8F0]">
-                        <i class="fa-solid fa-gown text-[#8CA1C4] mr-2"></i> Bridesmaids Attire
-                    </h3>
-                    <p class="text-[18px] font-semibold text-slate-700 mb-2">Silk Navy Blue Gowns</p>
-                    <div class="space-y-3 text-[18px] text-slate-600">
-                        <p><strong>Suggested Fabric:</strong> Satin Silk, Soft Silk, or Matte Satin</p>
-                        <p><strong>Style Guidelines:</strong> Elegant, Flowing, and Floor Length</p>
-                    </div>
-                </div>
-
-                <!-- Groomsmen Attire Section -->
-                <div class="bg-white p-8 rounded-2xl shadow-md border border-[#8CA1C4]/20">
-                    <h3 class="font-serif text-[22px] font-bold text-[#0A192F] mb-4 pb-2 border-b border-[#E2E8F0]">
-                        <i class="fa-solid fa-user-tie text-[#8CA1C4] mr-2"></i> Groomsmen Attire
-                    </h3>
-                    <p class="text-[18px] font-semibold text-slate-700 mb-3">Recommended Attire Combination:</p>
-                    <ul class="space-y-2 text-[18px] text-slate-600">
-                        <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✔</span> Navy Blue Suit</li>
-                        <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✔</span> White Dress Shirt</li>
-                        <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✔</span> Silver or Champagne Tie</li>
-                        <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✔</span> Brown Leather Shoes</li>
-                    </ul>
-                    <p class="text-sm italic text-slate-500 mt-4">This pairing complements the bridesmaids beautifully while keeping a timeless look.</p>
-                </div>
-            </div>
-
             <!-- Logistics Sub-Information Row -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-white p-8 rounded-2xl shadow-sm border border-[#E2E8F0]">
                 <div>
@@ -301,16 +338,16 @@
                     <p class="text-[18px] text-slate-600 leading-relaxed" x-text="content.weddingInfo.parkingInfo"></p>
                 </div>
                 <div>
-                    <h4 class="font-serif font-bold text-[22px] text-[#0A192F] mb-2 border-b border-[#E2E8F0] pb-2"><i class="fa-solid fa-phone text-[#8CA1C4] mr-1.5"></i> Concierge Contacts</h4>
+                    <h4 class="font-serif font-bold text-[22px] text-[#0A192F] mb-2 border-b border-[#E2E8F0] pb-2"><i class="fa-solid fa-phone text-[#8CA1C4] mr-1.5"></i> Contacts</h4>
                     <p class="text-[18px] text-slate-600 leading-relaxed" x-text="content.weddingInfo.contactPerson"></p>
                 </div>
                 <div>
-                    <h4 class="font-serif font-bold text-[22px] text-[#0A192F] mb-2 border-b border-[#E2E8F0] pb-2"><i class="fa-solid fa-calendar-timeline text-[#8CA1C4] mr-1.5"></i> Day Schedule</h4>
+                    <h4 class="font-serif font-bold text-[22px] text-[#0A192F] mb-2 border-b border-[#E2E8F0] pb-2"><i class="fa-solid fa-calendar-timeline text-[#8CA1C4] mr-1.5"></i> Day Timeline</h4>
                     <ul class="text-[18px] text-slate-600 space-y-1">
                         <li><strong>15:00</strong> - Guest Arrival</li>
                         <li><strong>15:30</strong> - Ceremony Start</li>
                         <li><strong>18:00</strong> - Cocktail Reception</li>
-                        <li><strong>19:00</strong> - Dinner &amp; Program</li>
+                        <li><strong>19:00</strong> - Dinner Gala</li>
                     </ul>
                 </div>
             </div>
@@ -318,9 +355,9 @@
             <!-- SECTIONS 5, 6, 7: TABBED WEDDING PARTY & SPONSORS DIRECTORY -->
             <div class="mt-16 bg-gradient-to-br from-[#0A192F] to-[#122A54] rounded-2xl p-6 md:p-10 text-white shadow-xl">
                 <div class="flex flex-wrap justify-center border-b border-white/10 pb-4 mb-8 gap-4 md:gap-8">
-                    <button @click="partyTab = 'principal'" :class="partyTab === 'principal' ? 'border-b-2 border-[#8CA1C4] text-white font-bold' : 'text-white/60 hover:text-white'" class="pb-2 text-sm uppercase tracking-widest transition">Principal Sponsors</button>
-                    <button @click="partyTab = 'secondary'" :class="partyTab === 'secondary' ? 'border-b-2 border-[#8CA1C4] text-white font-bold' : 'text-white/60 hover:text-white'" class="pb-2 text-sm uppercase tracking-widest transition">Secondary Sponsors</button>
-                    <button @click="partyTab = 'entourage'" :class="partyTab === 'entourage' ? 'border-b-2 border-[#8CA1C4] text-white font-bold' : 'text-white/60 hover:text-white'" class="pb-2 text-sm uppercase tracking-widest transition">Entourage</button>
+                    <button @click="partyTab = 'principal'" :class="partyTab === 'principal' ? 'border-b-2 border-[#8CA1C4] text-white font-bold' : 'text-white/60 hover:text-white'" class="pb-2 text-sm uppercase tracking-widest transition cursor-pointer">Principal Sponsors</button>
+                    <button @click="partyTab = 'secondary'" :class="partyTab === 'secondary' ? 'border-b-2 border-[#8CA1C4] text-white font-bold' : 'text-white/60 hover:text-white'" class="pb-2 text-sm uppercase tracking-widest transition cursor-pointer">Secondary Sponsors</button>
+                    <button @click="partyTab = 'entourage'" :class="partyTab === 'entourage' ? 'border-b-2 border-[#8CA1C4] text-white font-bold' : 'text-white/60 hover:text-white'" class="pb-2 text-sm uppercase tracking-widest transition cursor-pointer">Entourage</button>
                 </div>
 
                 <!-- Principal Tab View -->
@@ -357,20 +394,24 @@
                 </div>
             </div>
         </div>
+
+        <div class="flex items-center justify-center mt-16 text-[#8CA1C4]/40 select-none">
+            <div class="h-[1px] w-32 bg-gradient-to-r from-transparent to-[#8CA1C4]"></div>
+            <span class="mx-4 text-xl">✦ ⚜ ✦</span>
+            <div class="h-[1px] w-32 bg-gradient-to-l from-transparent to-[#8CA1C4]"></div>
+        </div>
     </section>
 
-    <!-- SECTION 8: RSVP SYSTEM (INCREASED COMPONENT SIZES FOR ELDERLY GUESTS) -->
+    <!-- SECTION 6: RSVP SYSTEM -->
     <section id="rsvp" class="py-24 bg-[#0A192F] text-white px-4 relative overflow-hidden">
         <div class="max-w-4xl mx-auto relative z-10">
             <div class="text-center mb-16">
-                <span class="text-sm uppercase tracking-[0.2em] text-[#8CA1C4] font-bold">Attendance Response</span>
-                <h2 class="font-serif text-[32px] text-[#FDFBF7] mt-1 font-light">Kindly Confirm Your Presence</h2>
+                <span class="text-sm uppercase tracking-[0.2em] text-[#8CA1C4] font-bold">Attendance Roster</span>
+                <h2 class="font-serif text-[32px] text-[#FDFBF7] mt-1 font-light">Confirm Your Presence with <span class="font-script text-[42px] lowercase text-white">Haniefel &amp; Recie</span></h2>
                 <div class="w-16 h-[2px] bg-[#8CA1C4] mx-auto mt-4"></div>
-                <p class="text-[18px] text-[#8CA1C4] mt-4">Please respond before October 01, 2026 to help us finalize arrangements.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-                <!-- Main Processing Input Form Form -->
                 <form @submit.prevent="submitRSVP()" class="bg-white text-slate-800 p-8 md:p-10 rounded-2xl shadow-2xl space-y-6 md:col-span-2 border border-white/10">
                     <div>
                         <label class="block text-sm font-bold uppercase tracking-wider text-slate-600 mb-2">Full Name</label>
@@ -378,11 +419,11 @@
                     </div>
                     <div>
                         <label class="block text-sm font-bold uppercase tracking-wider text-slate-600 mb-2">Contact Number</label>
-                        <input type="tel" x-model="rsvpForm.phone" required class="w-full border-2 border-slate-200 rounded-lg p-4 text-[18px] focus:outline-none focus:ring-2 focus:ring-[#0A192F]" placeholder="Your Phone Number">
+                        <input type="tel" x-model="rsvpForm.phone" required class="w-full border-2 border-slate-200 rounded-lg p-4 text-[18px] focus:outline-none focus:ring-2 focus:ring-[#0A192F]" placeholder="Your Mobile Number">
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-sm font-bold uppercase tracking-wider text-slate-600 mb-2">Attendance Confirmation</label>
+                            <label class="block text-sm font-bold uppercase tracking-wider text-slate-600 mb-2">Attendance Status</label>
                             <select x-model="rsvpForm.status" class="w-full border-2 border-slate-200 rounded-lg p-4 text-[18px] bg-white focus:outline-none focus:ring-2 focus:ring-[#0A192F]">
                                 <option value="Attending">Joyfully Accepting</option>
                                 <option value="Declined">Regretfully Declining</option>
@@ -394,19 +435,18 @@
                         </div>
                     </div>
                     <div>
-                        <label class="block text-sm font-bold uppercase tracking-wider text-slate-600 mb-2">Optional Personal Note</label>
-                        <textarea rows="3" x-model="rsvpForm.note" class="w-full border-2 border-slate-200 rounded-lg p-4 text-[18px] focus:outline-none focus:ring-2 focus:ring-[#0A192F]" placeholder="Dietary requests or warm wishes..."></textarea>
+                        <label class="block text-sm font-bold uppercase tracking-wider text-slate-600 mb-2">Warm Wishes Note</label>
+                        <textarea rows="3" x-model="rsvpForm.note" class="w-full border-2 border-slate-200 rounded-lg p-4 text-[18px] focus:outline-none focus:ring-2 focus:ring-[#0A192F]" placeholder="Message or specific dietary requests..."></textarea>
                     </div>
                     <button type="submit" class="w-full bg-[#0A192F] hover:bg-[#1E40AF] text-white text-[18px] font-bold tracking-widest uppercase py-5 rounded-lg transition shadow-xl cursor-pointer">Submit My Response</button>
                     
                     <div x-show="rsvpSubmitted" x-transition class="p-4 bg-emerald-50 text-emerald-800 text-[18px] rounded-lg border border-emerald-200 flex items-center gap-2">
-                        <i class="fa-solid fa-circle-check text-xl"></i> Thank you! Your response has been updated.
+                        <i class="fa-solid fa-circle-check text-xl"></i> Response recorded successfully!
                     </div>
                 </form>
 
-                <!-- Public Anonymous Counter Cards -->
                 <div class="bg-white/5 rounded-2xl p-6 border border-white/10 space-y-6">
-                    <h4 class="font-serif text-[22px] text-[#FDFBF7] border-b border-white/10 pb-2">Response Status</h4>
+                    <h4 class="font-serif text-[22px] text-[#FDFBF7] border-b border-white/10 pb-2">Response Status Overview</h4>
                     <div class="flex items-center justify-between">
                         <span class="text-sm text-[#8CA1C4] uppercase tracking-wider font-semibold"><i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> Confirmed Guests</span>
                         <span class="font-serif text-2xl font-bold" x-text="stats.confirmed">38</span>
@@ -424,100 +464,113 @@
         </div>
     </section>
 
-    <!-- SECTION 9: GUEST COMMUNITY PHOTO ALBUM UPLOAD -->
-    <section class="py-24 bg-[#FDFBF7] px-4">
-        <div class="max-w-5xl mx-auto">
+    <!-- SECTION 7: GUEST PHOTO ALBUM CO-OP (REAL-TIME INSTANT UPLOAD) -->
+    <section class="py-24 bg-[#FCFAF7] px-4 relative overflow-hidden floral-bg-corner">
+        <div class="max-w-5xl mx-auto relative z-10">
             <div class="text-center mb-16">
-                <span class="text-sm uppercase tracking-[0.2em] font-bold text-[#8CA1C4]">Shared Memories</span>
-                <h2 class="font-serif text-[32px] text-[#0A192F] mt-1 font-light">Guest Snapshot Co-op</h2>
+                <span class="text-sm uppercase tracking-[0.2em] font-bold text-[#8CA1C4]">Live Sharing</span>
+                <h2 class="font-serif text-[32px] text-[#0A192F] mt-1 font-light">Guest Snapshot Board</h2>
                 <div class="w-16 h-[2px] bg-[#8CA1C4] mx-auto mt-4"></div>
-                <p class="text-[18px] text-slate-500 mt-2">Upload snapshots you took during any of our wedding events!</p>
             </div>
 
-            <!-- Drag and Drop Dropzone -->
             <div class="bg-white border-2 border-dashed border-[#8CA1C4] rounded-2xl p-8 text-center max-w-xl mx-auto mb-10 shadow-sm relative">
                 <input type="file" accept="image/*" multiple @change="handleGuestPhotoUpload" class="absolute inset-0 opacity-0 cursor-pointer">
                 <div class="text-[#8CA1C4] text-4xl mb-3"><i class="fa-solid fa-cloud-arrow-up"></i></div>
-                <h4 class="font-semibold text-[18px] text-slate-700 mb-1">Drag &amp; Drop or Click to Upload Images</h4>
-                <p class="text-xs text-slate-400">Supports multi-selection files directly via your phone gallery</p>
-                <div x-show="photoAlert" x-transition class="mt-4 p-2 bg-blue-50 border border-blue-200 text-blue-800 text-sm rounded">
-                    Photo uploaded successfully! Awaiting approval before publishing.
+                <h4 class="font-semibold text-[18px] text-slate-700 mb-1">Drag &amp; Drop or Click to Upload Snapshots</h4>
+                <p class="text-xs text-slate-400">Instantly displayed on the public event wall below</p>
+                
+                <div x-show="photoAlert" x-transition class="mt-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm rounded">
+                    Thank you for sharing this special moment with us.
                 </div>
             </div>
 
-            <!-- Published approved user photos display -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <template x-for="photo in guestPhotos.filter(p => p.approved)" :key="photo.id">
+                <template x-for="photo in guestPhotos" :key="photo.id">
                     <div class="relative group aspect-square bg-slate-100 rounded-lg overflow-hidden border">
-                        <img :src="photo.src" class="w-full h-full object-cover" alt="Guest photo contribution">
+                        <img :src="photo.src" class="w-full h-full object-cover" alt="Guest share snapshot">
                         <div class="absolute bottom-0 left-0 w-full p-2 bg-black/60 text-xs text-white truncate" x-text="'By: ' + photo.author"></div>
                     </div>
                 </template>
             </div>
         </div>
+
+        <div class="flex items-center justify-center mt-16 text-[#8CA1C4]/40 select-none">
+            <div class="h-[1px] w-32 bg-gradient-to-r from-transparent to-[#8CA1C4]"></div>
+            <span class="mx-4 text-xl">✦ ⚜ ✦</span>
+            <div class="h-[1px] w-32 bg-gradient-to-l from-transparent to-[#8CA1C4]"></div>
+        </div>
     </section>
 
-    <!-- SECTION 10: VIDEO GREETINGS PLATFORM -->
+    <!-- SECTION 8: VIDEO WISHES PLATFORM (REAL-TIME INSTANT UPLOAD) -->
     <section class="py-24 bg-[#0A192F] text-white px-4">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16">
                 <span class="text-sm uppercase tracking-[0.2em] text-[#8CA1C4] font-bold">Motion Messages</span>
                 <h2 class="font-serif text-[32px] text-[#FDFBF7] mt-1 font-light">Video Well Wishes</h2>
                 <div class="w-16 h-[2px] bg-[#8CA1C4] mx-auto mt-4"></div>
-                <p class="text-[18px] text-[#8CA1C4] mt-2">Record a short 2-minute greeting or upload your movie file (Max 200MB).</p>
+                <p class="text-[18px] text-slate-300 mt-3 max-w-xl mx-auto">Leave a heartfelt video greeting and become part of our wedding memories forever.</p>
             </div>
 
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-8 max-w-xl mx-auto text-center mb-12">
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-8 max-w-xl mx-auto text-center mb-12 shadow-2xl">
                 <div class="flex justify-center space-x-4 mb-6">
-                    <button @click="triggerVideoUpload('record')" class="bg-rose-600 hover:bg-rose-700 px-5 py-3 rounded-lg text-sm font-bold flex items-center gap-2 transition"><i class="fa-solid fa-video"></i> Use Camera</button>
-                    <button @click="triggerVideoUpload('file')" class="bg-white/10 border border-white/20 hover:bg-white/20 px-5 py-3 rounded-lg text-sm font-bold flex items-center gap-2 transition"><i class="fa-solid fa-file-video"></i> Choose File</button>
+                    <button @click="triggerVideoUpload('record')" class="bg-rose-600 hover:bg-rose-700 px-5 py-3 rounded-lg text-sm font-bold flex items-center gap-2 transition cursor-pointer"><i class="fa-solid fa-video"></i> Record Live</button>
+                    <button @click="triggerVideoUpload('file')" class="bg-white/10 border border-white/20 hover:bg-white/20 px-5 py-3 rounded-lg text-sm font-bold flex items-center gap-2 transition cursor-pointer"><i class="fa-solid fa-file-video"></i> Upload File</button>
                 </div>
-                <div x-show="videoAlert" x-transition class="mt-4 p-2 bg-amber-500/20 border border-amber-500/40 text-amber-200 text-sm rounded">
-                    Video file staged! Awaiting admin approval.
+                
+                <div x-show="videoAlert" x-transition class="mt-4 p-3 bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-sm rounded">
+                    Thank you for sharing this special moment with us.
                 </div>
             </div>
 
-            <!-- Approved Videos Gallery -->
+            <!-- Enhanced Video Playlist Items View Layout -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <template x-for="vid in guestVideos.filter(v => v.approved)" :key="vid.id">
-                    <div class="bg-white/5 rounded-xl overflow-hidden border border-white/10 p-3">
-                        <div class="aspect-video bg-black rounded-lg flex items-center justify-center relative mb-2">
-                            <i class="fa-solid fa-circle-play text-4xl text-[#8CA1C4]/80 hover:text-white cursor-pointer transition"></i>
-                            <span class="absolute bottom-2 right-2 bg-black/70 text-xs px-2 py-0.5 rounded" x-text="vid.duration"></span>
+                <template x-for="vid in guestVideos" :key="vid.id">
+                    <div class="bg-white/5 rounded-2xl overflow-hidden border-2 border-[#8CA1C4]/20 p-4 shadow-xl transition transform hover:scale-102">
+                        <div class="aspect-video bg-slate-950 rounded-xl flex items-center justify-center relative mb-3 group cursor-pointer border border-white/10">
+                            <!-- High fidelity play visual presentation node -->
+                            <div class="w-14 h-14 rounded-full bg-white/10 group-hover:bg-white/20 flex items-center justify-center border border-white/30 transition shadow-lg">
+                                <i class="fa-solid fa-play text-xl text-white"></i>
+                            </div>
+                            <span class="absolute bottom-2 right-2 bg-black/70 text-xs px-2 py-0.5 rounded-md text-[#8CA1C4]" x-text="vid.duration"></span>
                         </div>
-                        <div class="text-sm text-slate-300 font-medium" x-text="'Sent by: ' + vid.author"></div>
+                        <div class="text-[18px] text-slate-200 font-medium px-1 flex items-center justify-between">
+                            <span x-text="'Greetings from: ' + vid.author"></span>
+                            <i class="fa-regular fa-heart text-rose-400 text-sm"></i>
+                        </div>
                     </div>
                 </template>
             </div>
         </div>
     </section>
 
-    <!-- SECTIONS 11 & 12: DIGITAL GUESTBOOK & PRAYER WALL -->
-    <section class="py-24 bg-[#FDFBF7] px-4">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+    <!-- SECTIONS 9 & 10: DIGITAL GUESTBOOK & PRAYER WALL -->
+    <section class="py-24 bg-[#F8F4EE] px-4 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 relative z-10">
             
             <!-- Left Side: Digital Guestbook -->
             <div>
                 <div class="mb-6">
-                    <h3 class="font-serif text-[32px] text-[#0A192F] font-semibold flex items-center gap-2"><i class="fa-solid fa-book-open text-[#8CA1C4] text-2xl"></i> Digital Guestbook</h3>
-                    <p class="text-[18px] text-slate-500 mt-1">Leave a permanent, loving thought inside our wedding scrapbook collection.</p>
+                    <h3 class="font-serif text-[32px] text-[#0A192F] font-semibold flex items-center gap-2"><i class="fa-solid fa-book-open text-[#8CA1C4]"></i> Our Guests' Loving Messages</h3>
+                    <p class="text-[18px] text-slate-500 mt-1">Leave a permanent thought inside our physical wedding scrapbook collection.</p>
                 </div>
 
                 <form @submit.prevent="submitGuestbook()" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 mb-6">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <input type="text" x-model="gbForm.name" placeholder="Your Name" required class="border-2 rounded-lg p-3 text-[18px] w-full focus:outline-[#0A192F]">
-                        <button type="submit" class="bg-[#0A192F] text-white rounded-lg text-sm font-bold uppercase tracking-wider hover:bg-[#1E40AF] transition py-3">Post Entry</button>
+                        <button type="submit" class="bg-[#0A192F] text-white rounded-lg text-sm font-bold uppercase tracking-wider hover:bg-[#1E40AF] transition py-3 cursor-pointer">Post Message</button>
                     </div>
-                    <textarea rows="2" x-model="gbForm.message" placeholder="Write your heartfelt message here..." required class="border-2 rounded-lg p-3 text-[18px] w-full focus:outline-[#0A192F]"></textarea>
-                    <div x-show="gbAlert" x-transition class="p-2 bg-emerald-50 text-emerald-800 text-sm rounded border border-emerald-200">
-                        Message queued for verification. Thank you!
+                    <textarea rows="2" x-model="gbForm.message" placeholder="Write your message here..." required class="border-2 rounded-lg p-3 text-[18px] w-full focus:outline-[#0A192F]"></textarea>
+                    
+                    <div x-show="gbAlert" x-transition class="p-3 bg-emerald-50 text-emerald-800 text-sm rounded border border-emerald-200">
+                        Thank you for sharing this special moment with us.
                     </div>
                 </form>
 
                 <div class="space-y-4 max-h-96 overflow-y-auto pr-2">
-                    <template x-for="msg in guestbook.filter(m => m.approved)" :key="msg.id">
-                        <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-xs relative">
-                            <p class="text-[18px] text-slate-600 italic" x-text="'&ldquo;' + msg.message + '&rdquo;'"></p>
+                    <template x-for="msg in guestbook" :key="msg.id">
+                        <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-md relative group hover:border-[#8CA1C4]/40 transition">
+                            <span class="absolute top-3 left-4 text-[#8CA1C4]/20 text-3xl font-serif">“</span>
+                            <p class="text-[18px] text-slate-600 italic pl-4" x-text="msg.message"></p>
                             <div class="text-sm text-[#1E40AF] font-bold mt-2 text-right" x-text="'- ' + msg.name"></div>
                         </div>
                     </template>
@@ -527,24 +580,25 @@
             <!-- Right Side: Prayers & Blessings Wall -->
             <div>
                 <div class="mb-6">
-                    <h3 class="font-serif text-[32px] text-[#0A192F] font-semibold flex items-center gap-2"><i class="fa-solid fa-hands-praying text-[#8CA1C4] text-2xl"></i> Prayers &amp; Blessings</h3>
-                    <p class="text-[18px] text-slate-500 mt-1">Offer a sacred prayer request, marriage advice, or holy blessing.</p>
+                    <h3 class="font-serif text-[32px] text-[#0A192F] font-semibold flex items-center gap-2"><i class="fa-solid fa-hands-praying text-[#8CA1C4]"></i> Prayers &amp; Blessings</h3>
+                    <p class="text-[18px] text-slate-500 mt-1">Your prayers and words of wisdom are treasures we will carry into our marriage.</p>
                 </div>
 
                 <form @submit.prevent="submitPrayer()" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 mb-6">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <input type="text" x-model="prayerForm.name" placeholder="Your Family Name" required class="border-2 rounded-lg p-3 text-[18px] w-full focus:outline-[#0A192F]">
-                        <button type="submit" class="bg-[#1E40AF] text-white rounded-lg text-sm font-bold uppercase tracking-wider hover:bg-[#0A192F] transition py-3">Post Blessing</button>
+                        <input type="text" x-model="prayerForm.name" placeholder="Your Name/Family" required class="border-2 rounded-lg p-3 text-[18px] w-full focus:outline-[#0A192F]">
+                        <button type="submit" class="bg-[#1E40AF] text-white rounded-lg text-sm font-bold uppercase tracking-wider hover:bg-[#0A192F] transition py-3 cursor-pointer">Post Blessing</button>
                     </div>
-                    <textarea rows="2" x-model="prayerForm.message" placeholder="Type your prayer or wise marriage advice..." required class="border-2 rounded-lg p-3 text-[18px] w-full focus:outline-[#0A192F]"></textarea>
-                    <div x-show="prayerAlert" x-transition class="p-2 bg-emerald-50 text-emerald-800 text-sm rounded border border-emerald-200">
-                        Blessing broadcasted into moderation queue.
+                    <textarea rows="2" x-model="prayerForm.message" placeholder="Type your prayer or family advice..." required class="border-2 rounded-lg p-3 text-[18px] w-full focus:outline-[#0A192F]"></textarea>
+                    
+                    <div x-show="prayerAlert" x-transition class="p-3 bg-emerald-50 text-emerald-800 text-sm rounded border border-emerald-200">
+                        Thank you for sharing this special moment with us.
                     </div>
                 </form>
 
                 <div class="space-y-4 max-h-96 overflow-y-auto pr-2">
-                    <template x-for="p in prayers.filter(pr => pr.approved)" :key="p.id">
-                        <div class="bg-linear-to-br from-white to-[#FDFBF7] p-5 rounded-xl border border-[#8CA1C4]/20 shadow-xs relative">
+                    <template x-for="p in prayers" :key="p.id">
+                        <div class="bg-linear-to-br from-white to-[#FDFBF7] p-6 rounded-xl border border-[#8CA1C4]/20 shadow-md relative">
                             <span class="absolute top-3 right-4 text-amber-400 text-sm"><i class="fa-solid fa-cross"></i></span>
                             <p class="text-[18px] text-slate-700 leading-relaxed font-serif" x-text="p.message"></p>
                             <div class="text-xs text-slate-400 mt-2 font-semibold" x-text="'Blessed by: ' + p.name"></div>
@@ -553,11 +607,17 @@
                 </div>
             </div>
         </div>
+
+        <div class="flex items-center justify-center mt-16 text-[#8CA1C4]/40 select-none">
+            <div class="h-[1px] w-32 bg-gradient-to-r from-transparent to-[#8CA1C4]"></div>
+            <span class="mx-4 text-xl">✦ ⚜ ✦</span>
+            <div class="h-[1px] w-32 bg-gradient-to-l from-transparent to-[#8CA1C4]"></div>
+        </div>
     </section>
 
-    <!-- NEW CONTENT UPDATE SECTION: GIFTS & BLESSINGS + SCANNABLE RESPONSIVE QR CODE AREA -->
-    <section id="gifts" class="py-24 bg-[#0A192F] text-white px-4 border-t border-white/10">
-        <div class="max-w-4xl mx-auto text-center">
+    <!-- NEW SECTION: GIFTS & BLESSINGS PLATFORM MODULE -->
+    <section id="gifts" class="py-24 bg-[#0A192F] text-white px-4 border-t border-white/10 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
             <div class="mb-12">
                 <span class="text-sm uppercase tracking-[0.2em] text-[#8CA1C4] font-bold">Registry Options</span>
                 <h2 class="font-serif text-[32px] text-[#FDFBF7] mt-1 font-light">Gifts &amp; Blessings</h2>
@@ -572,21 +632,19 @@
                     Should you wish to bless us further as we begin our new journey together, a monetary gift would be sincerely appreciated and will help us build our future together.
                 </p>
                 <p class="font-serif italic text-[#8CA1C4] text-[22px]">
-                    Most importantly, we are grateful for your support, love, and prayers on our special day.
+                    Most importantly, we are grateful for your support, encouragement, and prayers.
                 </p>
             </div>
 
-            <!-- Scannable Responsive Bank Module Display Container -->
+            <!-- Scannable Bank Account Registry Presentation Card -->
             <div class="bg-white text-slate-800 p-8 rounded-2xl shadow-2xl max-w-md mx-auto border-4 border-[#8CA1C4]/40">
                 <h4 class="font-serif text-[22px] font-bold text-[#0A192F] mb-2">Bank Transfer</h4>
                 <div class="w-12 h-[2px] bg-[#8CA1C4] mx-auto mb-6"></div>
                 
-                <!-- QR Code Block Layout Frame -->
-                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 inline-block mb-6 shadow-inner max-w-full">
-                    <img :src="content.qrCodeImage" alt="Scannable Bank Account Registry Payment QR Code Placeholder" class="w-56 h-56 mx-auto object-contain max-w-full rounded border border-slate-300">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 inline-block mb-6 max-w-full">
+                    <img :src="content.qrCodeImage" alt="Scannable Bank Account QR Code Image Placeholder" class="w-64 h-64 mx-auto object-contain max-w-full rounded border border-slate-300">
                 </div>
 
-                <!-- Account Information List Display Block -->
                 <div class="text-left space-y-3 border-t border-slate-100 pt-4 text-[18px]">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Account Name</span>
@@ -599,7 +657,7 @@
                         </div>
                         <div>
                             <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Account Number</span>
-                            <span class="font-mono text-slate-800 font-bold" x-text="content.accountNumber">1234-5678-9012</span>
+                            <span class="font-mono text-slate-800 font-bold" x-text="content.accountNumber">1094-5561-2384</span>
                         </div>
                     </div>
                 </div>
@@ -607,47 +665,42 @@
         </div>
     </section>
 
-    <!-- SECTION 14: FOOTER BLOCK VIEW -->
+    <!-- FOOTER VIEW SECTION -->
     <footer class="bg-[#0A192F] text-white py-16 px-4 border-t border-[#8CA1C4]/10 text-center">
         <div class="max-w-xl mx-auto space-y-6">
             <h3 class="font-serif text-3xl font-light italic text-[#FDFBF7]">With Love,</h3>
-            <h2 class="font-script text-5xl tracking-wide text-[#8CA1C4]" x-text="content.coupleNames">Res and Hanz</h2>
+            <h2 class="font-script text-[48px] sm:text-[64px] text-[#8CA1C4] leading-none" x-text="content.coupleNames">Recie &amp; Haniefel</h2>
             <div class="w-12 h-[1px] bg-white/20 mx-auto"></div>
             
             <p class="text-[18px] text-slate-300 leading-relaxed">
-                Thank you for being an indispensable chapter in our life's book.<br>
+                Thank you for being part of our special milestone celebration.<br>
                 <span class="text-[#FDFBF7] font-semibold text-[22px]" x-text="content.weddingInfo.contactPerson"></span>
             </p>
 
-            <div class="flex justify-center space-x-6 text-slate-400 text-lg">
-                <a href="#" class="hover:text-white"><i class="fa-brands fa-facebook"></i></a>
-                <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#" class="hover:text-white"><i class="fa-solid fa-envelope"></i></a>
-            </div>
-
             <div class="pt-6 border-t border-white/5 text-xs text-slate-500 space-y-2">
-                <p>&copy; 2026 Res and Hanz Wedding Suite. Protected with End-to-End Coordination Systems.</p>
+                <p>&copy; 2026 Recie &amp; Haniefel Wedding Suite. Protected with End-to-End Systems.</p>
                 <button @click="openAdmin()" class="text-[#8CA1C4] underline hover:text-white focus:outline-none cursor-pointer">Login Dashboard Access</button>
             </div>
         </div>
     </footer>
 
-    <!-- CENTRAL CONTROL ROOM OPERATIONS SUITE INTERFACE (ADMIN DASHBOARD) -->
+
+    <!-- SYSTEM CORE DASHBOARD (ADMIN PORTAL OVERLAY FRAME) -->
     <div x-show="adminModal" x-cloak class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-6" x-trap="adminModal">
         <div class="bg-white w-full max-w-6xl rounded-2xl shadow-2xl overflow-hidden flex flex-col my-auto max-h-[92vh] border border-slate-200">
             
-            <!-- Guard Check Password Protection Screen -->
+            <!-- Guard Check Password Protection Screen Form Block -->
             <div x-show="!isAdminAuthenticated" class="p-8 max-w-md mx-auto text-center space-y-4 my-auto">
                 <div class="text-[#0A192F] text-4xl"><i class="fa-solid fa-lock"></i></div>
                 <h3 class="font-serif text-xl font-bold text-slate-800">Wedding Dashboard Gatekeeper</h3>
                 <p class="text-xs text-slate-500">Please provide authentication access credentials to change live invite settings.</p>
                 <input type="password" x-model="adminPassword" placeholder="Enter System Password" class="w-full border p-2 rounded text-xs text-center font-mono">
-                <button @click="verifyAdminAuth()" class="w-full bg-[#0A192F] hover:bg-[#1E40AF] text-white text-xs font-semibold py-2 rounded transition uppercase tracking-wider">Authorize Session</button>
-                <button @click="adminPassword='admin123'; verifyAdminAuth()" class="text-[10px] text-slate-400 block mx-auto underline mt-2">Bypass Demo Login (Use Password: admin123)</button>
-                <button @click="adminModal = false" class="text-xs text-rose-600 font-medium block mx-auto pt-2">Exit Portal</button>
+                <button @click="verifyAdminAuth()" class="w-full bg-[#0A192F] hover:bg-[#1E40AF] text-white text-xs font-semibold py-2 rounded transition uppercase tracking-wider cursor-pointer">Authorize Session</button>
+                <button @click="adminPassword='admin123'; verifyAdminAuth()" class="text-[10px] text-slate-400 block mx-auto underline mt-2 cursor-pointer">Bypass Demo Login (Use Password: admin123)</button>
+                <button @click="adminModal = false" class="text-xs text-rose-600 font-medium block mx-auto pt-2 cursor-pointer">Exit Portal</button>
             </div>
 
-            <!-- Logged In Control Room Suite Interface -->
+            <!-- Workspace View Window -->
             <div x-show="isAdminAuthenticated" class="flex flex-col h-full overflow-hidden" style="display:none;">
                 <div class="bg-[#0A192F] text-white p-4 px-6 flex items-center justify-between shadow-md">
                     <div class="flex items-center space-x-3">
@@ -658,23 +711,20 @@
                         </div>
                     </div>
                     <div class="flex items-center space-x-2">
-                        <button @click="logoutAdmin()" class="bg-white/10 hover:bg-white/20 text-white text-[10px] uppercase font-semibold tracking-wider px-3 py-1.5 rounded transition">Lock Engine</button>
-                        <button @click="adminModal = false" class="text-white/70 hover:text-white p-1 text-lg"><i class="fa-solid fa-circle-xmark"></i></button>
+                        <button @click="logoutAdmin()" class="bg-white/10 hover:bg-white/20 text-white text-[10px] uppercase font-semibold tracking-wider px-3 py-1.5 rounded transition cursor-pointer">Lock Engine</button>
+                        <button @click="adminModal = false" class="text-white/70 hover:text-white p-1 text-lg cursor-pointer"><i class="fa-solid fa-circle-xmark"></i></button>
                     </div>
                 </div>
 
-                <!-- Main Application Workspace Division Layout Layout -->
                 <div class="flex flex-1 overflow-hidden h-[75vh]">
-                    <!-- Admin Navigation Sidebar Panel Tabs -->
+                    <!-- Admin Navigation Sidebar -->
                     <div class="w-48 bg-slate-50 border-r border-slate-200 p-2 flex flex-col space-y-1 text-xs">
-                        <button @click="adminTab = 'rsvps'" :class="adminTab === 'rsvps' ? 'bg-[#0A192F] text-white font-medium' : 'hover:bg-slate-200 text-slate-700'" class="p-2.5 rounded text-left flex items-center gap-2"><i class="fa-solid fa-address-book w-4"></i> RSVP Registry</button>
-                        <button @click="adminTab = 'content'" :class="adminTab === 'content' ? 'bg-[#0A192F] text-white font-medium' : 'hover:bg-slate-200 text-slate-700'" class="p-2.5 rounded text-left flex items-center gap-2"><i class="fa-solid fa-pen-to-square w-4"></i> Content Editor</button>
-                        <button @click="adminTab = 'sponsors'" :class="adminTab === 'sponsors' ? 'bg-[#0A192F] text-white font-medium' : 'hover:bg-slate-200 text-slate-700'" class="p-2.5 rounded text-left flex items-center gap-2"><i class="fa-solid fa-users w-4"></i> Party Directory</button>
-                        <button @click="adminTab = 'media'" :class="adminTab === 'media' ? 'bg-[#0A192F] text-white font-medium' : 'hover:bg-slate-200 text-slate-700'" class="p-2.5 rounded text-left flex items-center gap-2"><i class="fa-solid fa-photo-film w-4"></i> Guest Media Queue</button>
-                        <button @click="adminTab = 'guestbook'" :class="adminTab === 'guestbook' ? 'bg-[#0A192F] text-white font-medium' : 'hover:bg-slate-200 text-slate-700'" class="p-2.5 rounded text-left flex items-center gap-2"><i class="fa-solid fa-comment-dots w-4"></i> Scrapbook Mod</button>
+                        <button @click="adminTab = 'rsvps'" :class="adminTab === 'rsvps' ? 'bg-[#0A192F] text-white font-medium' : 'hover:bg-slate-200 text-slate-700'" class="p-2.5 rounded text-left flex items-center gap-2 cursor-pointer"><i class="fa-solid fa-address-book w-4"></i> RSVP Registry</button>
+                        <button @click="adminTab = 'content'" :class="adminTab === 'content' ? 'bg-[#0A192F] text-white font-medium' : 'hover:bg-slate-200 text-slate-700'" class="p-2.5 rounded text-left flex items-center gap-2 cursor-pointer"><i class="fa-solid fa-pen-to-square w-4"></i> Content Editor</button>
+                        <button @click="adminTab = 'media'" :class="adminTab === 'media' ? 'bg-[#0A192F] text-white font-medium' : 'hover:bg-slate-200 text-slate-700'" class="p-2.5 rounded text-left flex items-center gap-2 cursor-pointer"><i class="fa-solid fa-photo-film w-4"></i> Media Controller</button>
                     </div>
 
-                    <!-- Workspace Context View Window -->
+                    <!-- Work Desk Area Frame Context -->
                     <div class="flex-1 p-6 overflow-y-auto bg-white">
                         
                         <!-- TAB 1: RSVP REGISTRY MANAGEMENT AND EXPORT SYSTEM -->
@@ -682,29 +732,9 @@
                             <div class="flex justify-between items-center border-b pb-3">
                                 <div>
                                     <h4 class="font-serif text-lg font-bold text-slate-800">Guest Attendance Register</h4>
-                                    <p class="text-xs text-slate-500">Secure listing for coordinator use.</p>
+                                    <p class="text-xs text-slate-500">Secure listing containing targeted private telemetry nodes for RSVP processing.</p>
                                 </div>
-                                <button @click="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded flex items-center gap-1.5 shadow transition"><i class="fa-solid fa-file-excel"></i> Export CSV Data</button>
-                            </div>
-
-                            <!-- Live Counter Display -->
-                            <div class="grid grid-cols-4 gap-4">
-                                <div class="bg-slate-50 p-3 rounded-xl border text-center">
-                                    <span class="text-slate-500 text-[10px] uppercase font-bold block">Total Pool</span>
-                                    <span class="font-serif text-2xl text-slate-800 font-bold" x-text="rsvps.reduce((acc,curr)=> acc + (curr.status==='Attending'?curr.guests:0),0) + stats.pending">48</span>
-                                </div>
-                                <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-100 text-center">
-                                    <span class="text-emerald-700 text-[10px] uppercase font-bold block">Confirmed</span>
-                                    <span class="font-serif text-2xl text-emerald-800 font-bold" x-text="rsvps.filter(r => r.status==='Attending').reduce((a,b)=>a+b.guests,0)">38</span>
-                                </div>
-                                <div class="bg-amber-50 p-3 rounded-xl border border-amber-100 text-center">
-                                    <span class="text-amber-700 text-[10px] uppercase font-bold block">Pending</span>
-                                    <span class="font-serif text-2xl text-amber-800 font-bold" x-text="stats.pending">10</span>
-                                </div>
-                                <div class="bg-rose-50 p-3 rounded-xl border border-rose-100 text-center">
-                                    <span class="text-rose-700 text-[10px] uppercase font-bold block">Declined</span>
-                                    <span class="font-serif text-2xl text-rose-800 font-bold" x-text="rsvps.filter(r => r.status==='Declined').length">2</span>
-                                </div>
+                                <button @click="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded flex items-center gap-1.5 shadow transition cursor-pointer"><i class="fa-solid fa-file-excel"></i> Export CSV Data</button>
                             </div>
 
                             <!-- Data Table -->
@@ -716,7 +746,7 @@
                                             <th class="p-3">Phone Line</th>
                                             <th class="p-3">Status</th>
                                             <th class="p-3 text-center">Party Count</th>
-                                            <th class="p-3">Note Node</th>
+                                            <th class="p-3">Personal Message Node</th>
                                             <th class="p-3 text-center">Operations</th>
                                         </tr>
                                     </thead>
@@ -731,7 +761,7 @@
                                                 <td class="p-3 text-center font-bold" x-text="r.status==='Declined' ? 0 : r.guests"></td>
                                                 <td class="p-3 text-slate-500 max-w-xs truncate italic" :title="r.note" x-text="r.note || '-'"></td>
                                                 <td class="p-3 text-center">
-                                                    <button @click="deleteRSVP(r.id)" class="text-rose-600 hover:text-rose-900 text-sm p-1"><i class="fa-solid fa-trash-can"></i></button>
+                                                    <button @click="deleteRSVP(r.id)" class="text-rose-600 hover:text-rose-900 text-sm p-1 cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
                                                 </td>
                                             </tr>
                                         </template>
@@ -744,12 +774,12 @@
                         <div x-show="adminTab === 'content'" class="space-y-6">
                             <div>
                                 <h4 class="font-serif text-lg font-bold text-slate-800">Dynamic Content Configuration</h4>
-                                <p class="text-xs text-slate-500">Edit general parameters output instantly without modification of deployment code.</p>
+                                <p class="text-xs text-slate-500">Edit core variables instantly onto live site views without changing source code.</p>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t pt-4">
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Target Display Name Moniker</label>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Display Title Moniker</label>
                                     <input type="text" x-model="content.coupleNames" class="w-full border p-2 text-xs rounded">
                                 </div>
                                 <div>
@@ -758,9 +788,9 @@
                                 </div>
                             </div>
 
-                            <!-- EDITABLE ACCOUNT LOGIC MATRIX -->
-                            <div class="bg-blue-50/50 p-4 rounded-xl space-y-4 border border-blue-100">
-                                <h5 class="text-xs uppercase font-bold text-[#0A192F] border-b pb-1 flex items-center gap-1.5"><i class="fa-solid fa-credit-card"></i> Registry Bank details Configuration</h5>
+                            <!-- EDITABLE FINANCIAL ACCOUNTS REGISTRY SETTINGS MAP -->
+                            <div class="bg-blue-50/60 p-4 rounded-xl space-y-4 border border-blue-100">
+                                <h5 class="text-xs uppercase font-bold text-[#0A192F] border-b pb-1 flex items-center gap-1.5"><i class="fa-solid fa-wallet"></i> Registry Account Management &amp; QR Settings</h5>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
                                         <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Bank Name</label>
@@ -772,114 +802,34 @@
                                     </div>
                                 </div>
                                 <div>
-                                    <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Full Legal Beneficiary Holder Moniker (Account Name)</label>
-                                    <input type="text" x-model="content.accountName" class="w-full border bg-white p-2 text-xs rounded" disabled>
-                                    <span class="text-[9px] text-slate-400 italic mt-0.5 block">*Protected validation locking enabled for structural integrity.</span>
+                                    <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Account Name Holder Identity Matrix</label>
+                                    <input type="text" x-model="content.accountName" class="w-full border bg-white p-2 text-xs rounded">
                                 </div>
                                 <div>
-                                    <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Staged Scan QR Code Path URL (Upload Replacement Image Reference)</label>
+                                    <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">QR Code Image URL Node Path</label>
                                     <input type="text" x-model="content.qrCodeImage" class="w-full border bg-white p-2 text-xs rounded">
                                 </div>
                             </div>
-
-                            <div class="bg-slate-50 p-4 rounded-xl space-y-4">
-                                <h5 class="text-xs uppercase font-bold text-slate-700 border-b pb-1"><i class="fa-solid fa-landmark"></i> Ceremony Coordinates</h5>
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                    <div>
-                                        <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Date Node</label>
-                                        <input type="text" x-model="content.weddingInfo.ceremonyDate" class="w-full border bg-white p-2 text-xs rounded">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Time Vector</label>
-                                        <input type="text" x-model="content.weddingInfo.ceremonyTime" class="w-full border bg-white p-2 text-xs rounded">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Venue</label>
-                                        <input type="text" x-model="content.weddingInfo.ceremonyVenue" class="w-full border bg-white p-2 text-xs rounded">
-                                    </div>
-                                </div>
-                            </div>
                         </div>
 
-                        <!-- TAB 3: ENTOURAGE & SPONSOR REGISTRY -->
-                        <div x-show="adminTab === 'sponsors'" class="space-y-6">
-                            <div>
-                                <h4 class="font-serif text-lg font-bold text-slate-800">Wedding Party Structural Personnel Array</h4>
-                                <p class="text-xs text-slate-500">Add, alter, or remove rows within internal processing arrays instantly.</p>
-                            </div>
-
-                            <div class="border p-4 rounded-xl space-y-3">
-                                <div class="flex justify-between items-center border-b pb-2">
-                                    <h5 class="text-xs uppercase font-bold text-slate-700">Principal Sponsors Register</h5>
-                                    <button @click="addSponsorRow('principal')" class="bg-[#0A192F] text-white text-[10px] px-2 py-1 rounded hover:bg-[#1E40AF]">Append Row</button>
-                                </div>
-                                <div class="space-y-2">
-                                    <template x-for="(sp, idx) in content.sponsors.principal" :key="idx">
-                                        <div class="flex items-center gap-2">
-                                            <input type="text" x-model="sp.name" class="w-1/2 border p-1 text-xs rounded" placeholder="Sponsor Entity Name">
-                                            <select x-model="sp.type" class="w-1/3 border p-1 text-xs rounded">
-                                                <option value="Witness Groomsman Side">Witness (Groom)</option>
-                                                <option value="Witness Bridesmaid Side">Witness (Bride)</option>
-                                            </select>
-                                            <button @click="content.sponsors.principal.splice(idx,1)" class="text-rose-600 text-xs p-1"><i class="fa-solid fa-circle-minus"></i></button>
-                                        </div>
-                                    </template>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- TAB 4: GUEST COMMUNITY MEDIA MODERATION -->
+                        <!-- TAB 3: MEDIA ON-THE-FLY EMERGENCY CONTROLLER -->
                         <div x-show="adminTab === 'media'" class="space-y-6">
                             <div>
-                                <h4 class="font-serif text-lg font-bold text-slate-800">Shared Guest Photo &amp; Video Moderation Terminal</h4>
-                                <p class="text-xs text-slate-500">Approve submissions before broadcasting them onto public galleries.</p>
+                                <h4 class="font-serif text-lg font-bold text-slate-800">Media Deletion Management</h4>
+                                <p class="text-xs text-slate-500">Live bypass mode is currently enabled. Submissions appear instantly on the public wall. Use this portal to clear improper content if necessary.</p>
                             </div>
 
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div class="border rounded-xl p-4 space-y-3 bg-slate-50/50">
-                                    <h5 class="text-xs uppercase font-bold text-slate-700 border-b pb-1 flex items-center justify-between">
-                                        <span>Staged Guest Photos Pending Moderation</span>
-                                        <span class="bg-slate-200 text-slate-700 text-[10px] px-1.5 py-0.5 rounded-full" x-text="guestPhotos.filter(p => !p.approved).length"></span>
-                                    </h5>
-                                    <div class="space-y-2 max-h-80 overflow-y-auto">
-                                        <template x-for="p in guestPhotos.filter(p => !p.approved)" :key="p.id">
-                                            <div class="bg-white p-2 rounded border flex items-center justify-between gap-2">
-                                                <div class="flex items-center space-x-2">
-                                                    <img :src="p.src" class="w-10 h-10 object-cover rounded bg-slate-100 border" alt="staged contribution">
-                                                    <div class="text-[11px]"><span class="font-semibold block" x-text="p.author"></span></div>
+                            <div class="grid grid-cols-1 gap-4">
+                                <div class="border rounded-xl p-4 bg-slate-50">
+                                    <h5 class="text-xs uppercase font-bold text-slate-700 border-b pb-2 mb-2">Live Public Guest Photos Array Feed</h5>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-96 overflow-y-auto">
+                                        <template x-for="p in guestPhotos" :key="p.id">
+                                            <div class="bg-white p-2 border rounded flex items-center justify-between">
+                                                <div class="flex items-center gap-2">
+                                                    <img :src="p.src" class="w-10 h-10 object-cover rounded">
+                                                    <span class="text-xs font-semibold text-slate-700" x-text="p.author"></span>
                                                 </div>
-                                                <div class="flex space-x-1">
-                                                    <button @click="p.approved = true" class="bg-emerald-600 text-white text-[10px] px-2 py-1 rounded hover:bg-emerald-700"><i class="fa-solid fa-check"></i> Accept</button>
-                                                    <button @click="deleteGuestPhoto(p.id)" class="bg-rose-50 text-rose-600 text-[10px] px-2 py-1 rounded hover:bg-rose-100"><i class="fa-solid fa-trash"></i> Drop</button>
-                                                </div>
-                                            </div>
-                                        </template>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- TAB 5: GUESTBOOK & PRAYER COMPILATION OVERSEER MODERATOR -->
-                        <div x-show="adminTab === 'guestbook'" class="space-y-6">
-                            <div>
-                                <h4 class="font-serif text-lg font-bold text-slate-800">Scrapbook &amp; Blessing Wall Content Moderation</h4>
-                                <p class="text-xs text-slate-500">Audit text entries left by visitors before they are displayed publicly on the site.</p>
-                            </div>
-
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div class="border rounded-xl p-4 space-y-2 bg-slate-50/50">
-                                    <h5 class="text-xs uppercase font-bold text-slate-700 border-b pb-1">Pending Scrapbook Entries</h5>
-                                    <div class="space-y-2 max-h-80 overflow-y-auto">
-                                        <template x-for="m in guestbook.filter(m => !m.approved)" :key="m.id">
-                                            <div class="bg-white p-3 rounded border space-y-1.5 shadow-2xs">
-                                                <p class="text-xs text-slate-600 italic" x-text="'&ldquo;' + m.message + '&rdquo;'"></p>
-                                                <div class="flex justify-between items-center text-[10px]">
-                                                    <span class="font-bold text-slate-700" x-text="'Author: ' + m.name"></span>
-                                                    <div class="space-x-1">
-                                                        <button @click="m.approved = true" class="text-emerald-600 font-bold hover:underline">Accept</button>
-                                                        <button @click="deleteGB(m.id)" class="text-rose-600 font-bold hover:underline">Drop</button>
-                                                    </div>
-                                                </div>
+                                                <button @click="deleteGuestPhoto(p.id)" class="text-rose-600 hover:text-rose-900 text-xs font-bold px-2 py-1 cursor-pointer"><i class="fa-solid fa-trash"></i> Drop</button>
                                             </div>
                                         </template>
                                     </div>
@@ -894,7 +844,7 @@
         </div>
     </div>
 
-    <!-- CENTRAL CONTROL STATE ENGINE INTERFACE -->
+    <!-- APPLICATION CONTROL STATE MACHINE MANAGEMENT ENGINE -->
     <script>
         function weddingApp() {
             return {
@@ -914,7 +864,6 @@
                 prayerAlert: false,
 
                 lightbox: { open: false, images: [], index: 0 },
-
                 rsvpForm: { name: '', phone: '', status: 'Attending', guests: 2, note: '' },
                 gbForm: { name: '', message: '' },
                 prayerForm: { name: '', message: '' },
@@ -922,14 +871,14 @@
                 stats: { confirmed: 38, pending: 10, declined: 2 },
                 countdown: { days: '00', hours: '00', minutes: '00', seconds: '00', targetDate: new Date('October 24, 2026 15:30:00').getTime() },
 
-                // CENTRALIZED SOURCE OF TRUTH (UPDATED ACCORDING TO SPECIFICATIONS)
+                // GLOBAL CENTRAL SOURCE OF DATA STRINGS
                 content: {
-                    coupleNames: "Res and Hanz",
+                    coupleNames: "RECIE & HANIEFEL",
                     brideFullName: "Haniefel Grael Ocon Balili",
                     groomFullName: "Recie Jan Gadnanan Floro",
                     formattedDate: "October 24, 2026 • San Agustin Church, Manila",
                     
-                    // Bank details (fully editable in Admin panel content suite)
+                    // Bank accounts variables
                     accountName: "Haniefel Grael Ocon Balili & Recie Jan Gadnanan Floro",
                     bankName: "BDO Unibank",
                     accountNumber: "1094-5561-2384",
@@ -941,9 +890,9 @@
                         "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=1200"
                     ],
                     loveStory: [
-                        { id: 1, date: "Sept 14, 2020", title: "First Meeting", description: "Met inside a quaint downtown bookstore library workspace sharing an espresso table.", image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=400" },
+                        { id: 1, date: "Sept 14, 2020", title: "First Meeting", description: "Met inside a bookstore workspace sharing an espresso table.", image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=400" },
                         { id: 2, date: "May 02, 2022", title: "Courtship Journey", description: "Countless evening bike rides and travel milestones cemented into lifetime companionship commitments.", image: "https://images.unsplash.com/photo-1464998857633-50e59fbf2fe6?auto=format&fit=crop&q=80&w=400" },
-                        { id: 3, date: "Dec 25, 2025", title: "The Perfect Proposal", description: "An emotional surprise proposal on a snow-capped observation peak overlooking winter horizons.", image: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80&w=400" }
+                        { id: 3, date: "Dec 25, 2025", title: "The Perfect Proposal", description: "An emotional surprise proposal on a beautiful observation peak.", image: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80&w=400" }
                     ],
                     galleries: {
                         'Engagement Photos': [
@@ -958,10 +907,6 @@
                         'Church Memories': [
                             "https://images.unsplash.com/photo-1548625361-155defe219fa?auto=format&fit=crop&q=80&w=600",
                             "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&q=80&w=600"
-                        ],
-                        'Travel Memories': [
-                            "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80&w=600",
-                            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=600"
                         ]
                     },
                     weddingInfo: {
@@ -973,29 +918,24 @@
                         receptionDate: "Saturday, October 24, 2026",
                         receptionTime: "6:00 PM onwards",
                         receptionVenue: "The Grand Luxury Ballroom Plaza",
-                        receptionAddress: "Ayala Avenue Complex, Makati City Center, Metro Manila",
+                        receptionAddress: "Ayala Avenue Complex, Makati City",
                         receptionMap: "https://maps.google.com",
                         parkingInfo: "Complimentary VIP valet operations are accessible directly adjacent to primary venue entry gates.",
-                        contactPerson: "Wedding Operations: Desk Line Clara (+63 917 555 0192)"
+                        contactPerson: "Wedding Concierge Desk line (+63 917 555 0192)"
                     },
                     sponsors: {
                         principal: [
                             { name: "Senator Marcus Sterling", type: "Witness Groomsman Side" },
-                            { name: "Justice Evelyn Miraflores", type: "Witness Bridesmaid Side" },
-                            { name: "Ambassador Jonathan Vance", type: "Witness Groomsman Side" },
-                            { name: "Dr. Beatrice Hawthorne", type: "Witness Bridesmaid Side" }
+                            { name: "Justice Evelyn Miraflores", type: "Witness Bridesmaid Side" }
                         ],
                         secondary: [
                             { name: "Michael Vance & Julianne Vance", role: "Candle Ceremony Attendants" },
-                            { name: "Christopher Cross & Elena Rostova", role: "Sacred Veil Placement Sponsors" },
-                            { name: "Timothy Drake & Cassandra Cain", role: "Union Cord Bearers" }
+                            { name: "Christopher Cross & Elena Rostova", role: "Sacred Veil Placement Sponsors" }
                         ]
                     },
                     entourage: [
                         { name: "Nathaniel Cross", role: "Best Man" },
-                        { name: "Sophia Winters", role: "Maid of Honor" },
-                        { name: "Lucas Vance", role: "Groomsman" },
-                        { name: "Chloe Sterling", role: "Bridesmaid" }
+                        { name: "Sophia Winters", role: "Maid of Honor" }
                     ]
                 },
 
@@ -1003,19 +943,21 @@
                     { id: 1, name: "Senator Marcus Sterling", phone: "+639171234567", status: "Attending", guests: 2, note: "Looking forward to giving the toast!" },
                     { id: 2, name: "Dr. Beatrice Hawthorne", phone: "+639189876543", status: "Attending", guests: 1, note: "Vegetarian choice please." }
                 ],
+                
+                // Prefilled array items configured to look approved by default rules
                 guestPhotos: [
-                    { id: 1, src: "https://images.unsplash.com/photo-1519225495810-7512c696505a?auto=format&fit=crop&q=80&w=300", author: "Cousin Dave", approved: true },
-                    { id: 2, src: "https://images.unsplash.com/photo-1513273784570-24430677ef7f?auto=format&fit=crop&q=80&w=300", author: "Sophia W.", approved: true }
+                    { id: 1, src: "https://images.unsplash.com/photo-1519225495810-7512c696505a?auto=format&fit=crop&q=80&w=300", author: "Cousin Dave" },
+                    { id: 2, src: "https://images.unsplash.com/photo-1513273784570-24430677ef7f?auto=format&fit=crop&q=80&w=300", author: "Sophia W." }
                 ],
                 guestVideos: [
-                    { id: 1, author: "Uncle Raymond", duration: "1:42 mins", approved: true },
-                    { id: 2, author: "The Bridesmaids", duration: "2:00 mins", approved: true }
+                    { id: 1, author: "Uncle Raymond", duration: "1:42 mins" },
+                    { id: 2, author: "The Bridesmaids Team", duration: "2:00 mins" }
                 ],
                 guestbook: [
-                    { id: 1, name: "Pastor Gregory Collins", message: "May your household be a harbor of endless tranquility.", approved: true }
+                    { id: 1, name: "Pastor Gregory Collins", message: "May your household be a harbor of endless tranquility and mutual respect." }
                 ],
                 prayers: [
-                    { id: 1, name: "The Hawthorne Family", message: "We speak blessings of deep health over this union.", approved: true }
+                    { id: 1, name: "The Hawthorne Family", message: "We speak blessings of deep health and abundant life over this beautiful union." }
                 ],
 
                 init() {
@@ -1071,52 +1013,52 @@
                     setTimeout(() => this.rsvpSubmitted = false, 5000);
                 },
 
+                // USER UPLOADS MODIFIED TO BYPASS MANDATORY WAITING CUES (REAL-TIME DIRECT INJECTION)
                 handleGuestPhotoUpload(e) {
                     const files = e.target.files;
                     if (!files.length) return;
-                    this.guestPhotos.push({
+                    
+                    this.guestPhotos.unshift({
                         id: this.guestPhotos.length + 1,
                         src: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=300",
-                        author: "Guest Upload",
-                        approved: false
+                        author: "Honored Wedding Guest"
                     });
+                    
                     this.photoAlert = true;
-                    setTimeout(() => this.photoAlert = false, 4000);
+                    setTimeout(() => this.photoAlert = false, 5000);
                 },
 
                 triggerVideoUpload(mode) {
-                    this.guestVideos.push({
+                    this.guestVideos.unshift({
                         id: this.guestVideos.length + 1,
-                        author: "Guest Video Node",
-                        duration: "2:00 max",
-                        approved: false
+                        author: mode === 'record' ? "Live Camera Greeting" : "Uploaded Guest File",
+                        duration: "0:45 mins"
                     });
+                    
                     this.videoAlert = true;
-                    setTimeout(() => this.videoAlert = false, 4000);
+                    setTimeout(() => this.videoAlert = false, 5000);
                 },
 
                 submitGuestbook() {
-                    this.guestbook.push({
+                    this.guestbook.unshift({
                         id: this.guestbook.length + 1,
                         name: this.gbForm.name,
-                        message: this.gbForm.message,
-                        approved: false
+                        message: this.gbForm.message
                     });
                     this.gbForm = { name: '', message: '' };
                     this.gbAlert = true;
-                    setTimeout(() => this.gbAlert = false, 4000);
+                    setTimeout(() => this.gbAlert = false, 5000);
                 },
 
                 submitPrayer() {
-                    this.prayers.push({
+                    this.prayers.unshift({
                         id: this.prayers.length + 1,
                         name: this.prayerForm.name,
-                        message: this.prayerForm.message,
-                        approved: false
+                        message: this.prayerForm.message
                     });
                     this.prayerForm = { name: '', message: '' };
                     this.prayerAlert = true;
-                    setTimeout(() => this.prayerAlert = false, 4000);
+                    setTimeout(() => this.prayerAlert = false, 5000);
                 },
 
                 openAdmin() { this.adminModal = true; },
@@ -1125,7 +1067,7 @@
                         this.isAdminAuthenticated = true;
                         this.adminPassword = '';
                     } else {
-                        alert("Invalid Credentials.");
+                        alert("Invalid Security Password.");
                     }
                 },
                 logoutAdmin() {
@@ -1135,17 +1077,7 @@
 
                 deleteRSVP(id) { this.rsvps = this.rsvps.filter(r => r.id !== id); },
                 deleteGuestPhoto(id) { this.guestPhotos = this.guestPhotos.filter(p => p.id !== id); },
-                deleteGuestVideo(id) { this.guestVideos = this.guestVideos.filter(v => v.id !== id); },
-                deleteGB(id) { this.guestbook = this.guestbook.filter(m => m.id !== id); },
-                deletePrayer(id) { this.prayers = this.prayers.filter(p => p.id !== id); },
-                addSponsorRow(type) {
-                    if (type === 'principal') {
-                        this.content.sponsors.principal.push({ name: '', type: 'Witness Groomsman Side' });
-                    } else {
-                        this.content.sponsors.secondary.push({ name: '', role: '' });
-                    }
-                },
-
+                
                 exportCSV() {
                     let csvContent = "data:text/csv;charset=utf-8,";
                     csvContent += "Guest Name,Phone Number,Status,Seat Count,Message Note\r\n";
@@ -1156,7 +1088,7 @@
                     const encodedUri = encodeURI(csvContent);
                     const link = document.createElement("a");
                     link.setAttribute("href", encodedUri);
-                    link.setAttribute("download", "Wedding_RSVP_Registry.csv");
+                    link.setAttribute("download", "Wedding_RSVP_List.csv");
                     document.body.appendChild(link);
                     link.click();
                     document.body.removeChild(link);
